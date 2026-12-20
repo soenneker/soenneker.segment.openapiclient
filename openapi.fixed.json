@@ -8,7 +8,7 @@
       "url": "https://docs.segmentapis.com",
       "email": "friends@segment.com"
     },
-    "version": "74.1.0",
+    "version": "74.2.0",
     "x-logo": {
       "url": "https://assets.twilio.com/public_assets/segment-assets/1.0.0/logos/twilio-segment.webp",
       "backgroundColor": "#ebf4ff",
@@ -19115,7 +19115,7 @@
           "Destinations"
         ],
         "summary": "Update Destination",
-        "description": "Updates an existing Destination.\n\n**Note**: if you attempt to update read-only settings for your destination you\u0027ll encounter the following behavior:\n\n  * If only read-only properties are being updated, the endpoint will return an HTTP 400 error.\n  * If there\u0027s a mix of writable and read-only properties in the payload, the request will be accepted, the writable properties will be updated and the read-only properties ignored.\n\n\n\n\n\u2022 When called, this endpoint may generate the \u0060Integration Disabled\u0060 event in the [audit trail](/tag/Audit-Trail).\n\nConfig API omitted fields:\n- \u0060updateMask\u0060\n         ",
+        "description": "Updates an existing Destination.\n\n**Note**: if you attempt to update read-only settings for your destination you\u0027ll encounter the following behavior:\n\n  * If only read-only properties are being updated, the endpoint will return an HTTP 400 error.\n  * If there\u0027s a mix of writable and read-only properties in the payload, the request will be accepted, the writable properties will be updated and the read-only properties ignored.\n\n\n\n\n\u2022 When called, this endpoint may generate the \u0060Integration Disabled\u0060 event in the [audit trail](/tag/Audit-Trail).\n\nConfig API omitted fields:\n- \u0060updateMask\u0060\n         \n\n\nThe rate limit for this endpoint is 60 requests per minute, which is lower than the default due to access pattern restrictions. Once reached, this endpoint will respond with the 429 HTTP status code with headers indicating the limit parameters. See [Rate Limiting](/#tag/Rate-Limits) for more information.",
         "operationId": "UpdateDestination",
         "parameters": [
           {
@@ -48770,6 +48770,85 @@
   },
   "components": {
     "schemas": {
+      "AuditEventV1": {
+        "title": "AuditEventV1",
+        "required": [
+          "actor",
+          "id",
+          "resourceId",
+          "resourceName",
+          "resourceType",
+          "timestamp",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "id",
+            "type": "string",
+            "description": "Unique identifier for this audit trail event."
+          },
+          "timestamp": {
+            "title": "timestamp",
+            "type": "string",
+            "description": "The timestamp of this event in ISO-8601 format."
+          },
+          "type": {
+            "title": "type",
+            "type": "string",
+            "description": "The type of this event."
+          },
+          "actor": {
+            "title": "actor",
+            "type": "string",
+            "description": "The user or API token that triggered this event."
+          },
+          "actorEmail": {
+            "title": "actorEmail",
+            "type": "string",
+            "description": "The email of the user that triggered this event."
+          },
+          "resourceId": {
+            "title": "resourceId",
+            "type": "string",
+            "description": "The identifier of the resource affected by this event."
+          },
+          "resourceType": {
+            "title": "resourceType",
+            "type": "string",
+            "description": "The kind of resource affected by this event."
+          },
+          "resourceName": {
+            "title": "resourceName",
+            "type": "string",
+            "description": "The name of the resource affected by this event."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents an Audit Trail event."
+      },
+      "ListAuditEventsV1Output": {
+        "title": "ListAuditEventsV1Output",
+        "required": [
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "events": {
+            "title": "events",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEventV1"
+            },
+            "description": "Audit trail events for the current Workspace."
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/ListAuditEventsV1OutputPagination"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Returns a list of Audit Trail events for the current Workspace."
+      },
       "IdSyncConfigurationInput": {
         "title": "IDSyncConfigurationInput",
         "required": [
@@ -49338,112 +49417,6 @@
         "additionalProperties": false,
         "description": "Output for updating a Destination for an Audience."
       },
-      "AllowedLabelBeta": {
-        "title": "AllowedLabelBeta",
-        "required": [
-          "key",
-          "value"
-        ],
-        "type": "object",
-        "properties": {
-          "key": {
-            "title": "key",
-            "type": "string",
-            "description": "The key identifier for this label."
-          },
-          "value": {
-            "title": "value",
-            "type": "string",
-            "description": "The value of this label."
-          },
-          "description": {
-            "title": "description",
-            "type": "string",
-            "description": "A description of what this label represents."
-          }
-        },
-        "additionalProperties": false,
-        "description": "Defines a label that you may apply to resources within a Workspace."
-      },
-      "AuditEventV1": {
-        "title": "AuditEventV1",
-        "required": [
-          "actor",
-          "id",
-          "resourceId",
-          "resourceName",
-          "resourceType",
-          "timestamp",
-          "type"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "title": "id",
-            "type": "string",
-            "description": "Unique identifier for this audit trail event."
-          },
-          "timestamp": {
-            "title": "timestamp",
-            "type": "string",
-            "description": "The timestamp of this event in ISO-8601 format."
-          },
-          "type": {
-            "title": "type",
-            "type": "string",
-            "description": "The type of this event."
-          },
-          "actor": {
-            "title": "actor",
-            "type": "string",
-            "description": "The user or API token that triggered this event."
-          },
-          "actorEmail": {
-            "title": "actorEmail",
-            "type": "string",
-            "description": "The email of the user that triggered this event."
-          },
-          "resourceId": {
-            "title": "resourceId",
-            "type": "string",
-            "description": "The identifier of the resource affected by this event."
-          },
-          "resourceType": {
-            "title": "resourceType",
-            "type": "string",
-            "description": "The kind of resource affected by this event."
-          },
-          "resourceName": {
-            "title": "resourceName",
-            "type": "string",
-            "description": "The name of the resource affected by this event."
-          }
-        },
-        "additionalProperties": false,
-        "description": "Represents an Audit Trail event."
-      },
-      "ListAuditEventsV1Output": {
-        "title": "ListAuditEventsV1Output",
-        "required": [
-          "events"
-        ],
-        "type": "object",
-        "properties": {
-          "events": {
-            "title": "events",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AuditEventV1"
-            },
-            "description": "Audit trail events for the current Workspace."
-          },
-          "pagination": {
-            "$ref": "#/components/schemas/ListAuditEventsV1OutputPagination"
-          }
-        },
-        "additionalProperties": false,
-        "description": "Returns a list of Audit Trail events for the current Workspace."
-      },
       "ComputedTraitsDefinition": {
         "title": "ComputedTraitsDefinition",
         "required": [
@@ -49683,6 +49656,33 @@
         "additionalProperties": false,
         "description": "Delete computed trait endpoint output."
       },
+      "AllowedLabelBeta": {
+        "title": "AllowedLabelBeta",
+        "required": [
+          "key",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "title": "key",
+            "type": "string",
+            "description": "The key identifier for this label."
+          },
+          "value": {
+            "title": "value",
+            "type": "string",
+            "description": "The value of this label."
+          },
+          "description": {
+            "title": "description",
+            "type": "string",
+            "description": "A description of what this label represents."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Defines a label that you may apply to resources within a Workspace."
+      },
       "CredentialV1": {
         "title": "CredentialV1",
         "required": [
@@ -49877,6 +49877,41 @@
         },
         "additionalProperties": false,
         "description": "Returns the Warehouses and Sources that consume a Credential. The two lists are paginated\nindependently, so a caller can page through one without affecting the other."
+      },
+      "CreateDownloadAlphaInput": {
+        "title": "CreateDownloadAlphaInput",
+        "required": [
+          "collectionId",
+          "hour"
+        ],
+        "type": "object",
+        "properties": {
+          "collectionId": {
+            "title": "collectionId",
+            "type": "string",
+            "description": "The collection\u0027s unique id."
+          },
+          "hour": {
+            "title": "hour",
+            "type": "string",
+            "description": "The ISO8601 formatted timestamp corresponding to a specific hour and day to retrieve data for. E.g.: 2025-05-07T23:00:00Z\nObjects are bucketed by hour and a month of data is retained."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Input to create presigned URLs for Granular Observability Collection logs."
+      },
+      "CreateDownloadAlphaOutput": {
+        "title": "CreateDownloadAlphaOutput",
+        "required": [
+          "download"
+        ],
+        "type": "object",
+        "properties": {
+          "download": {
+            "$ref": "#/components/schemas/CreateDownloadAlphaOutputDownload"
+          }
+        },
+        "additionalProperties": false
       },
       "CreateAudienceAlphaInput": {
         "title": "CreateAudienceAlphaInput",
@@ -51242,41 +51277,6 @@
         },
         "additionalProperties": false,
         "description": "Output when forcing execution of an audience run."
-      },
-      "CreateDownloadAlphaInput": {
-        "title": "CreateDownloadAlphaInput",
-        "required": [
-          "collectionId",
-          "hour"
-        ],
-        "type": "object",
-        "properties": {
-          "collectionId": {
-            "title": "collectionId",
-            "type": "string",
-            "description": "The collection\u0027s unique id."
-          },
-          "hour": {
-            "title": "hour",
-            "type": "string",
-            "description": "The ISO8601 formatted timestamp corresponding to a specific hour and day to retrieve data for. E.g.: 2025-05-07T23:00:00Z\nObjects are bucketed by hour and a month of data is retained."
-          }
-        },
-        "additionalProperties": false,
-        "description": "Input to create presigned URLs for Granular Observability Collection logs."
-      },
-      "CreateDownloadAlphaOutput": {
-        "title": "CreateDownloadAlphaOutput",
-        "required": [
-          "download"
-        ],
-        "type": "object",
-        "properties": {
-          "download": {
-            "$ref": "#/components/schemas/CreateDownloadAlphaOutputDownload"
-          }
-        },
-        "additionalProperties": false
       },
       "CreateDbtModelSyncTriggerInput": {
         "title": "CreateDbtModelSyncTriggerInput",
@@ -59459,6 +59459,39 @@
         },
         "description": "Envelope type for RequestErrors."
       },
+      "ListAuditEventsV1OutputPagination": {
+        "title": "pagination",
+        "required": [
+          "current"
+        ],
+        "type": "object",
+        "properties": {
+          "current": {
+            "title": "current",
+            "type": "string",
+            "description": "The current cursor within a collection.\n\nConsumers of the API must treat this value as opaque."
+          },
+          "next": {
+            "title": "next",
+            "type": "string",
+            "description": "A pointer to the next page.\n\nThis does not return when you retrieve the last page.\n\nConsumers of the API must treat this value as opaque.",
+            "nullable": true
+          },
+          "previous": {
+            "title": "previous",
+            "type": "string",
+            "description": "A pointer to the previous page.\n\nThis does not return when you retrieve the first page.\n\nConsumers of the API must treat this value as opaque.",
+            "nullable": true
+          },
+          "totalEntries": {
+            "title": "totalEntries",
+            "type": "number",
+            "description": "The total number of entries available in the collection.\n\nIf calculating it impacts performance, the response may omit this field."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Information about the pagination of this response."
+      },
       "DestinationSubscriptionConfigurationSettings": {
         "title": "settings",
         "type": "object",
@@ -60035,39 +60068,6 @@
         },
         "additionalProperties": false,
         "description": "The action and data mapping configured for the Destination. Only present for Action Destinations.\nAction id: The action performed on the Destination.\nSettings/Mapping: How event data populates specific fields in the Destination."
-      },
-      "ListAuditEventsV1OutputPagination": {
-        "title": "pagination",
-        "required": [
-          "current"
-        ],
-        "type": "object",
-        "properties": {
-          "current": {
-            "title": "current",
-            "type": "string",
-            "description": "The current cursor within a collection.\n\nConsumers of the API must treat this value as opaque."
-          },
-          "next": {
-            "title": "next",
-            "type": "string",
-            "description": "A pointer to the next page.\n\nThis does not return when you retrieve the last page.\n\nConsumers of the API must treat this value as opaque.",
-            "nullable": true
-          },
-          "previous": {
-            "title": "previous",
-            "type": "string",
-            "description": "A pointer to the previous page.\n\nThis does not return when you retrieve the first page.\n\nConsumers of the API must treat this value as opaque.",
-            "nullable": true
-          },
-          "totalEntries": {
-            "title": "totalEntries",
-            "type": "number",
-            "description": "The total number of entries available in the collection.\n\nIf calculating it impacts performance, the response may omit this field."
-          }
-        },
-        "additionalProperties": false,
-        "description": "Information about the pagination of this response."
       },
       "CreateComputedTraitAlphaInputDefinition": {
         "title": "definition",
@@ -60689,6 +60689,25 @@
         },
         "additionalProperties": false,
         "description": "Information about the pagination of the Sources list."
+      },
+      "CreateDownloadAlphaOutputDownload": {
+        "title": "download",
+        "required": [
+          "urls"
+        ],
+        "type": "object",
+        "properties": {
+          "urls": {
+            "title": "urls",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of presigned URLs from S3."
+          }
+        },
+        "additionalProperties": false,
+        "description": "An object containing the downloaded data."
       },
       "CreateAudienceAlphaInputDefinition": {
         "title": "definition",
@@ -62662,25 +62681,6 @@
         },
         "additionalProperties": false,
         "description": "The run information."
-      },
-      "CreateDownloadAlphaOutputDownload": {
-        "title": "download",
-        "required": [
-          "urls"
-        ],
-        "type": "object",
-        "properties": {
-          "urls": {
-            "title": "urls",
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "List of presigned URLs from S3."
-          }
-        },
-        "additionalProperties": false,
-        "description": "An object containing the downloaded data."
       },
       "CreateDbtModelSyncTriggerOutputDbtModelSyncTrigger": {
         "title": "dbtModelSyncTrigger",
@@ -79390,6 +79390,12 @@
     }
   ],
   "x-client-unused-schemas": {
+    "ListAuditEventsV1Input": {
+      "title": "ListAuditEventsV1Input",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Retrieves all Audit Trail events for the current Workspace."
+    },
     "PersonalizationInput": {
       "title": "PersonalizationInput",
       "type": "object",
@@ -79556,12 +79562,6 @@
       "additionalProperties": false,
       "description": "Input to Remove a Destination from an Audience."
     },
-    "ListAuditEventsV1Input": {
-      "title": "ListAuditEventsV1Input",
-      "type": "object",
-      "additionalProperties": false,
-      "description": "Retrieves all Audit Trail events for the current Workspace."
-    },
     "TraitDefinition": {
       "title": "TraitDefinition",
       "required": [
@@ -79650,6 +79650,24 @@
       "type": "object",
       "additionalProperties": false,
       "description": "Looks up the Warehouses and Sources that consume a Credential."
+    },
+    "Download": {
+      "title": "Download",
+      "required": [
+        "urls"
+      ],
+      "type": "object",
+      "properties": {
+        "urls": {
+          "title": "urls",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of presigned URLs from S3."
+        }
+      },
+      "additionalProperties": false
     },
     "GetAudienceAlphaInput": {
       "title": "GetAudienceAlphaInput",
@@ -80030,24 +80048,6 @@
       "type": "object",
       "additionalProperties": false,
       "description": "Input to force execute an audience run."
-    },
-    "Download": {
-      "title": "Download",
-      "required": [
-        "urls"
-      ],
-      "type": "object",
-      "properties": {
-        "urls": {
-          "title": "urls",
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "List of presigned URLs from S3."
-        }
-      },
-      "additionalProperties": false
     },
     "DbtModelSyncTrigger": {
       "title": "DbtModelSyncTrigger",
